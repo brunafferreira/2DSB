@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somar Valores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes floatBg {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(102, 126, 234, 0.5), 
+                             0 0 10px rgba(118, 75, 162, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 10px rgba(102, 126, 234, 0.8), 
+                             0 0 20px rgba(118, 75, 162, 0.6);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #1e3c72, #2a5298, #7e22ce, #ec4899);
+            background-size: 400% 400%;
+            animation: floatBg 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        0 0 40px rgba(102, 126, 234, 0.2);
+            padding: 50px;
+            max-width: 450px;
+            width: 100%;
+            animation: slideIn 0.6s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 36px;
+            font-weight: 700;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1),
+                        inset 0 2px 4px rgba(102, 126, 234, 0.05);
+            background: white;
+        }
+
+        input[type="number"]::placeholder {
+            color: #999;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ec4899 100%);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4),
+                        0 0 20px rgba(236, 72, 153, 0.2);
+            background-position: 200% 0;
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .result-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 16px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .result-box.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .result-label {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            animation: pulse 2s infinite;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .error.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .result-value {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Somar Valores ✨</h1>
+            <p class="subtitle">Calcule a soma de dois números</p>
+        </div>
+
+        <form id="somaForm">
+            <div class="form-group">
+                <label for="valor1">🔢 Primeiro Número:</label>
+                <div class="input-wrapper">
+                    <input type="number" id="valor1" name="valor1" step="any" placeholder="Digite o primeiro número" required>
+                </div>
+                <div class="error" id="erro1"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="valor2">🔢 Segundo Número:</label>
+                <div class="input-wrapper">
+                    <input type="number" id="valor2" name="valor2" step="any" placeholder="Digite o segundo número" required>
+                </div>
+                <div class="error" id="erro2"></div>
+            </div>
+
+            <button type="submit">➕ Calcular Soma</button>
+        </form>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-label">📊 Resultado da Soma:</div>
+            <div class="result-value" id="resultado">0</div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('somaForm');
+        const valor1Input = document.getElementById('valor1');
+        const valor2Input = document.getElementById('valor2');
+        const resultBox = document.getElementById('resultBox');
+        const resultado = document.getElementById('resultado');
+        const erro1 = document.getElementById('erro1');
+        const erro2 = document.getElementById('erro2');
+
+        // Limpar erros ao digitar
+        valor1Input.addEventListener('input', () => {
+            erro1.classList.remove('show');
+        });
+
+        valor2Input.addEventListener('input', () => {
+            erro2.classList.remove('show');
+        });
+
+        // Manipular submit do formulário
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Limpar mensagens de erro
+            erro1.classList.remove('show');
+            erro2.classList.remove('show');
+            resultBox.classList.remove('show');
+
+            // Obter valores
+            const valor1 = valor1Input.value.trim();
+            const valor2 = valor2Input.value.trim();
+
+            // Validar se são números válidos
+            let valido = true;
+
+            if (valor1 === '' || isNaN(valor1)) {
+                erro1.textContent = 'Por favor, insira um número válido';
+                erro1.classList.add('show');
+                valido = false;
+            }
+
+            if (valor2 === '' || isNaN(valor2)) {
+                erro2.textContent = 'Por favor, insira um número válido';
+                erro2.classList.add('show');
+                valido = false;
+            }
+
+            // Se válido, realizar a soma
+            if (valido) {
+                const num1 = parseFloat(valor1);
+                const num2 = parseFloat(valor2);
+                const soma = num1 + num2;
+
+                resultado.textContent = soma;
+                resultBox.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>

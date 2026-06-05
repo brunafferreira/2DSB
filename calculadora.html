@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora - Somar Valores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes neon {
+            0%, 100% {
+                text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+                box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+                box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes buttonPress {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(0.95);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+            }
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.3), transparent);
+            animation: slideDown 2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .calculator {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            border: 3px solid #00ff00;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 0, 0.3),
+                inset 0 0 30px rgba(0, 255, 0, 0.05),
+                0 0 60px rgba(0, 255, 0, 0.1);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .display-area {
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .display-label {
+            color: #00ff00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .display-screen {
+            background: #0a0a0a;
+            color: #00ff00;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            animation: neon 2s ease-in-out infinite;
+            word-break: break-all;
+        }
+
+        .display-info {
+            color: #00aa00;
+            font-size: 11px;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            color: #00ff00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            color: #00ff00;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .input-field:focus {
+            outline: none;
+            box-shadow: 
+                0 0 10px rgba(0, 255, 0, 0.5),
+                inset 0 0 10px rgba(0, 255, 0, 0.1);
+            border-color: #00ffff;
+        }
+
+        .input-field::placeholder {
+            color: #00aa00;
+            opacity: 0.5;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .clear-btn, .delete-btn {
+            padding: 12px;
+            background: #1a0a0a;
+            border: 2px solid #ff4444;
+            border-radius: 8px;
+            color: #ff4444;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .clear-btn:hover, .delete-btn:hover {
+            background: #ff4444;
+            color: #1a0a0a;
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .clear-btn:active, .delete-btn:active {
+            animation: buttonPress 0.3s ease;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00ff00 0%, #00aa00 100%);
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            color: #000000;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 0, 0.6),
+                0 10px 20px rgba(0, 255, 0, 0.2);
+            background: linear-gradient(135deg, #00ff00 0%, #00dd00 100%);
+        }
+
+        .calculate-btn:active {
+            animation: buttonPress 0.3s ease;
+        }
+
+        .result-container {
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s ease;
+        }
+
+        .result-container.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .result-title {
+            color: #00ff00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .result-display {
+            color: #00ff00;
+            font-size: 48px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #1a1a1a;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            animation: neon 2s ease-in-out infinite;
+        }
+
+        .result-formula {
+            color: #00aa00;
+            font-size: 12px;
+            margin-top: 12px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .error {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+            letter-spacing: 0.5px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .error::before {
+            content: '⚠ ';
+        }
+
+        @media (max-width: 480px) {
+            .calculator {
+                padding: 20px;
+            }
+
+            .display-screen {
+                font-size: 24px;
+            }
+
+            .result-display {
+                font-size: 36px;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display-area">
+            <div class="display-label">═══ Calculadora Digital ═══</div>
+            <div class="display-screen" id="displayScreen">0</div>
+            <div class="display-info">█ █ █ STATUS: PRONTO █ █ █</div>
+        </div>
+
+        <form id="calculatorForm">
+            <div class="input-group">
+                <label class="input-label">► Primeiro Valor:</label>
+                <input 
+                    type="number" 
+                    id="valor1" 
+                    class="input-field" 
+                    step="any" 
+                    placeholder="0"
+                    required
+                >
+                <div class="error" id="erro1"></div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">► Segundo Valor:</label>
+                <input 
+                    type="number" 
+                    id="valor2" 
+                    class="input-field" 
+                    step="any" 
+                    placeholder="0"
+                    required
+                >
+                <div class="error" id="erro2"></div>
+            </div>
+
+            <div class="buttons-grid">
+                <button type="button" class="clear-btn" id="clearBtn">C (Limpar)</button>
+                <button type="button" class="delete-btn" id="deleteBtn">DEL</button>
+            </div>
+
+            <button type="submit" class="calculate-btn">= CALCULAR SOMA</button>
+        </form>
+
+        <div class="result-container" id="resultContainer">
+            <div class="result-title">► Resultado Final:</div>
+            <div class="result-display" id="resultDisplay">0</div>
+            <div class="result-formula" id="resultFormula">0 + 0 = 0</div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('calculatorForm');
+        const valor1Input = document.getElementById('valor1');
+        const valor2Input = document.getElementById('valor2');
+        const displayScreen = document.getElementById('displayScreen');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const resultFormula = document.getElementById('resultFormula');
+        const erro1 = document.getElementById('erro1');
+        const erro2 = document.getElementById('erro2');
+        const clearBtn = document.getElementById('clearBtn');
+        const deleteBtn = document.getElementById('deleteBtn');
+
+        // Atualizar display ao digitar
+        function updateDisplay() {
+            const val1 = valor1Input.value || '0';
+            const val2 = valor2Input.value || '0';
+            displayScreen.textContent = `${val1} + ${val2}`;
+        }
+
+        valor1Input.addEventListener('input', () => {
+            erro1.classList.remove('show');
+            updateDisplay();
+        });
+
+        valor2Input.addEventListener('input', () => {
+            erro2.classList.remove('show');
+            updateDisplay();
+        });
+
+        // Botão limpar
+        clearBtn.addEventListener('click', () => {
+            valor1Input.value = '';
+            valor2Input.value = '';
+            erro1.classList.remove('show');
+            erro2.classList.remove('show');
+            resultContainer.classList.remove('show');
+            displayScreen.textContent = '0';
+        });
+
+        // Botão deletar (remove último dígito)
+        deleteBtn.addEventListener('click', () => {
+            if (document.activeElement === valor1Input) {
+                valor1Input.value = valor1Input.value.slice(0, -1);
+                updateDisplay();
+            } else if (document.activeElement === valor2Input) {
+                valor2Input.value = valor2Input.value.slice(0, -1);
+                updateDisplay();
+            }
+        });
+
+        // Enviar formulário
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Limpar erros
+            erro1.classList.remove('show');
+            erro2.classList.remove('show');
+            resultContainer.classList.remove('show');
+
+            // Obter valores
+            const valor1 = valor1Input.value.trim();
+            const valor2 = valor2Input.value.trim();
+
+            // Validar
+            let valido = true;
+
+            if (valor1 === '' || isNaN(valor1)) {
+                erro1.textContent = 'Valor 1 inválido';
+                erro1.classList.add('show');
+                valido = false;
+            }
+
+            if (valor2 === '' || isNaN(valor2)) {
+                erro2.textContent = 'Valor 2 inválido';
+                erro2.classList.add('show');
+                valido = false;
+            }
+
+            if (valido) {
+                const num1 = parseFloat(valor1);
+                const num2 = parseFloat(valor2);
+                const soma = num1 + num2;
+
+                resultDisplay.textContent = soma;
+                resultFormula.textContent = `${num1} + ${num2} = ${soma}`;
+                resultContainer.classList.add('show');
+                displayScreen.textContent = soma;
+            }
+        });
+
+        // Inicializar
+        updateDisplay();
+    </script>
+</body>
+</html>
